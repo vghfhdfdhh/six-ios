@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Six Player</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.presssix.sixios.widget</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

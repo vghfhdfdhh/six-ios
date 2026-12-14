@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Save to Six</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.presssix.sixios.share</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>

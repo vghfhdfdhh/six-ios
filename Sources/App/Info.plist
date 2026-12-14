@@ -6,6 +6,8 @@
 	<string>Six</string>
 	<key>CFBundleName</key>
 	<string>Six</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.presssix.sixios</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
