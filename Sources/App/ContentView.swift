@@ -335,7 +335,7 @@ struct PendingImport: Codable {
 
 private struct MiniPlayerView: View {
     var track: Track
-    var onOpen: () -> Unit
+    var onOpen: () -> Void
     @EnvironmentObject var store: AppStore
     @EnvironmentObject var player: AudioPlayer
 
