@@ -184,7 +184,7 @@ struct SignupView: View {
                         .textInputAutocapitalization(.never)
                     Text(username.isEmpty ? "3–20 characters. Letters, numbers, . and _ are fine." : (usernameValid ? "That works." : "Use 3–20 letters, numbers, . or _"))
                         .font(.caption)
-                        .foregroundStyle(usernameValid || username.isEmpty ? .secondary : .red)
+                        .foregroundStyle(usernameValid || username.isEmpty ? Color.secondary : Color.red)
                 }
 
                 HStack(alignment: .top, spacing: 14) {

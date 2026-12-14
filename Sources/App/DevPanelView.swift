@@ -174,9 +174,9 @@ struct DevPanelView: View {
         }
         if let tracks = try? await asset.loadTracks(withMediaType: .audio) {
             for (i, t) in tracks.enumerated() {
-                let formatDesc = t.formatDescriptions.first as? CMFormatDescription
-                let sr = formatDesc.map { CMFormatDescriptionGetSampleRate($0) } ?? 0
-                let ch = formatDesc.map { CMFormatDescriptionGetChannelCount($0) } ?? 0
+                let desc = t.formatDescriptions.first
+                let sr = desc.flatMap { CMFormatDescriptionGetStreamBasicDescription($0)?.pointee.mSampleRate } ?? 0
+                let ch = desc.flatMap { CMFormatDescriptionGetStreamBasicDescription($0)?.pointee.mChannelsPerFrame } ?? 0
                 lines.append("track\(i): audio · \(Int(sr))Hz · \(ch)ch")
             }
         }

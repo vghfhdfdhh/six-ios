@@ -86,7 +86,7 @@ struct ContentView: View {
             .onChange(of: showPlayer) { _, _ in updateIdleTimer() }
 
             if let track = player.currentTrack, !showPlayer {
-                MiniPlayerView(track: track) { showPlayer = true }
+                MiniPlayerView(track: track, onOpen: { showPlayer = true })
                     .padding(.horizontal, 14)
                     .padding(.bottom, 92)
                     .transition(.move(edge: .bottom).combined(with: .opacity))

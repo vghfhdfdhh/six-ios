@@ -193,7 +193,7 @@ final class AppStore: ObservableObject {
     }
 
     func playTrack(_ track: Track, queue: [Track]) {
-        player.setSpeed(settings.speed)
+        player.setSpeed(Float(settings.speed))
         player.applyLoop(settings.loopMode)
         let urls = queue.map { url(for: $0) }
         let start = max(0, queue.firstIndex(where: { $0.id == track.id }) ?? 0)
@@ -202,7 +202,7 @@ final class AppStore: ObservableObject {
 
     func playShuffled(_ tracks: [Track]) {
         guard !tracks.isEmpty else { return }
-        player.setSpeed(settings.speed)
+        player.setSpeed(Float(settings.speed))
         player.applyLoop(settings.loopMode)
         let shuffled = tracks.shuffled()
         player.playQueue(tracks: shuffled, urls: shuffled.map { url(for: $0) }, startIndex: 0)

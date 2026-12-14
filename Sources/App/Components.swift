@@ -1,6 +1,16 @@
 import SwiftUI
 import UIKit
 
+extension Color {
+    init(hex: UInt32) {
+        let r = Double((hex >> 16) & 0xFF) / 255.0
+        let g = Double((hex >> 8) & 0xFF) / 255.0
+        let b = Double(hex & 0xFF) / 255.0
+        let a = Double((hex >> 24) & 0xFF) / 255.0
+        self.init(red: r, green: g, blue: b, opacity: a == 0 ? 1 : a)
+    }
+}
+
 struct CoverView: View {
     var track: Track?
     var coverFileName: String?
@@ -30,7 +40,7 @@ struct CoverView: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                Text(String(title.trim().first?.uppercased() ?? "S"))
+                Text(String(title.trimmingCharacters(in: .whitespaces).first?.uppercased() ?? "S"))
                     .font(.system(size: size * 0.42, weight: .bold))
                     .foregroundStyle(.white.opacity(0.9))
             }
@@ -83,13 +93,13 @@ func formatTime(_ seconds: Double) -> String {
     return String(format: "%d:%02d", m, s)
 }
 
-func bitrateLabel(for track: Track, store: AppStore) -> String {
+@MainActor func bitrateLabel(for track: Track, store: AppStore) -> String {
     let url = store.url(for: track)
     if track.duration > 0, let size = try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber, size.intValue > 0 {
         let kbps = size.intValue * 8 / Int(track.duration * 1000)
         if kbps > 0 { return "\(kbps) kbps" }
     }
-    return track.fileName.pathExtension.uppercased()
+    return (track.fileName as NSString).pathExtension.uppercased()
 }
 
 struct ActivityShareSheet: UIViewControllerRepresentable {

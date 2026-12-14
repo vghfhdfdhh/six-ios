@@ -290,7 +290,7 @@ final class AudioPlayer: ObservableObject {
             let coverURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
                 .appendingPathComponent("covers").appendingPathComponent(coverName)
             if let image = UIImage(contentsOfFile: coverURL.path) {
-                info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(bounds: image.size) { _ in image }
+                info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
             }
         }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info

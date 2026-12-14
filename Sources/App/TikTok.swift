@@ -155,7 +155,7 @@ enum Downloader {
 
     static func sanitize(_ name: String, fallback: String = "TikTok audio") -> String {
         var result = name
-        for ch in "\\/:*?\"<>|" { result = result.replacingOccurrences(of: ch, with: " ") }
+        for ch in ["\\", "/", ":", "*", "?", "\"", "<", ">", "|"] { result = result.replacingOccurrences(of: ch, with: " ") }
         result = result.split(separator: " ").joined(separator: " ").trimmingCharacters(in: .whitespaces)
         if result.isEmpty { return fallback }
         return String(result.prefix(70))
@@ -225,7 +225,7 @@ enum Downloader {
         }
     }
 
-    static func downloadResolved(_ resolved: ResolvedLink, stream: ResolvedStream, store: AppStore) async throws -> Track {
+    @MainActor static func downloadResolved(_ resolved: ResolvedLink, stream: ResolvedStream, store: AppStore) async throws -> Track {
         let id = newID()
         let title = sanitize(resolved.musicTitle ?? resolved.title)
         let artist = sanitize(resolved.author, fallback: "TikTok")
@@ -267,7 +267,7 @@ enum Downloader {
         )
     }
 
-    static func importSharedFile(at sourceURL: URL, store: AppStore) async throws -> Track {
+    @MainActor static func importSharedFile(at sourceURL: URL, store: AppStore) async throws -> Track {
         let id = newID()
         let ext = sourceURL.pathExtension.lowercased()
         let displayName = sourceURL.lastPathComponent
@@ -302,7 +302,7 @@ enum Downloader {
         }
     }
 
-    static func redownloadBest(_ track: Track, store: AppStore) async throws -> Track {
+    @MainActor static func redownloadBest(_ track: Track, store: AppStore) async throws -> Track {
         guard let source = track.sourceURL else {
             throw ResolveError.message("This song has no source link to re-download from.")
         }
@@ -337,12 +337,12 @@ enum Downloader {
         return isWifi
     }
 
-    static func lyricsSidecarURL(for track: Track, store: AppStore) -> URL {
+    @MainActor static func lyricsSidecarURL(for track: Track, store: AppStore) -> URL {
         let base = (track.fileName as NSString).deletingPathExtension
         return store.musicDir.appendingPathComponent("\(base).lrc")
     }
 
-    static func readSidecar(for track: Track, store: AppStore) -> String? {
+    @MainActor static func readSidecar(for track: Track, store: AppStore) -> String? {
         try? String(contentsOf: lyricsSidecarURL(for: track, store: store), encoding: .utf8)
     }
 

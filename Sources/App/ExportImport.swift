@@ -13,7 +13,7 @@ enum ExportImport {
 
     // MARK: Export
 
-    static func exportBackup(store: AppStore, asSix: Bool) throws -> URL {
+    @MainActor static func exportBackup(store: AppStore, asSix: Bool) throws -> URL {
         var entries: [(name: String, data: Data)] = []
         var counters: [String: Int] = [:]
         for (key, value) in UserDefaults.standard.dictionaryRepresentation() {
@@ -59,7 +59,7 @@ enum ExportImport {
 
     // MARK: Import
 
-    static func importBackup(from url: URL, store: AppStore) throws -> Int {
+    @MainActor static func importBackup(from url: URL, store: AppStore) throws -> Int {
         let data: Data
         if url.startAccessingSecurityScopedResource() {
             defer { url.stopAccessingSecurityScopedResource() }

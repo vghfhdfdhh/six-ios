@@ -591,6 +591,7 @@ struct PlayerView: View {
 
     // MARK: Timeline
 
+    @ViewBuilder
     private func timeline(_ track: Track) -> some View {
         let hue = Double(abs(track.id.hashValue % 360)) / 360.0
         GeometryReader { geo in
@@ -651,7 +652,7 @@ struct PlayerView: View {
             Spacer()
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text(track.fileName.pathExtension.uppercased())
+                    Text((track.fileName as NSString).pathExtension.uppercased())
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Color(0xFFC8A97A))
                     Spacer()

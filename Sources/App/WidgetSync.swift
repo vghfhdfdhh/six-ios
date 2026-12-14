@@ -6,7 +6,7 @@ import WidgetKit
 enum WidgetSync {
     static let groupID = "group.com.presssix.sixios"
 
-    static func save(store: AppStore) {
+    @MainActor static func save(store: AppStore) {
         guard let suite = UserDefaults(suiteName: groupID) else { return }
         let track = store.player.currentTrack
         suite.set(track?.title, forKey: "widgetTitle")
