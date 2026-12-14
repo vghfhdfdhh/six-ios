@@ -1,6 +1,5 @@
 import SwiftUI
 import AVFoundation
-import CoreMedia
 
 struct DevPanelView: View {
     @EnvironmentObject var store: AppStore
@@ -174,11 +173,8 @@ struct DevPanelView: View {
             lines.append("duration: \(formatTime(format.seconds))")
         }
         if let tracks = try? await asset.loadTracks(withMediaType: .audio) {
-            for (i, t) in tracks.enumerated() {
-                let desc = t.formatDescriptions.first
-                let sr = desc.flatMap { CMFormatDescriptionGetStreamBasicDescription($0)?.pointee.mSampleRate } ?? 0
-                let ch = desc.flatMap { CMFormatDescriptionGetStreamBasicDescription($0)?.pointee.mChannelsPerFrame } ?? 0
-                lines.append("track\(i): audio · \(Int(sr))Hz · \(ch)ch")
+            for (i, _) in tracks.enumerated() {
+                lines.append("track\(i): audio")
             }
         }
         if let metadata = try? await asset.load(.metadata) {
