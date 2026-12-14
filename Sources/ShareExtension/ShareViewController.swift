@@ -36,30 +36,30 @@ final class ShareViewController: UIViewController {
         let inboxURL = inboxDirectory()
         for item in items {
             for provider in item.attachments ?? [] {
-                if provider.hasItemConformsToTypeIdentifier(UTType.url.identifier) {
+                if provider.registeredTypeIdentifiers.contains(UTType.url.identifier) {
                     group.enter()
-                    provider.loadItem(withTypeIdentifier: UTType.url.identifier, options: nil) { [weak self] value, _ in
+                    provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { [weak self] value, _ in
                         defer { self?.group.leave() }
                         if let url = value as? URL {
                             self?.pending.append(PendingImport(kind: "url", urlString: url.absoluteString))
                         }
                     }
-                } else if provider.hasItemConformsToTypeIdentifier(UTType.plainText.identifier) {
+                } else if provider.registeredTypeIdentifiers.contains(UTType.plainText.identifier) {
                     group.enter()
-                    provider.loadItem(withTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] value, _ in
+                    provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] value, _ in
                         defer { self?.group.leave() }
                         if let text = value as? String, text.contains("http") {
                             self?.pending.append(PendingImport(kind: "url", urlString: text))
                         }
                     }
-                } else if provider.hasItemConformsToTypeIdentifier(UTType.movie.identifier) ||
-                            provider.hasItemConformsToTypeIdentifier(UTType.audio.identifier) ||
-                            provider.hasItemConformsToTypeIdentifier(UTType.item.identifier) {
+                } else if provider.registeredTypeIdentifiers.contains(UTType.movie.identifier) ||
+                            provider.registeredTypeIdentifiers.contains(UTType.audio.identifier) ||
+                            provider.registeredTypeIdentifiers.contains(UTType.item.identifier) {
                     group.enter()
-                    let typeID = provider.hasItemConformsToTypeIdentifier(UTType.movie.identifier)
+                    let typeID = provider.registeredTypeIdentifiers.contains(UTType.movie.identifier)
                         ? UTType.movie.identifier
-                        : (provider.hasItemConformsToTypeIdentifier(UTType.audio.identifier) ? UTType.audio.identifier : UTType.item.identifier)
-                    provider.loadItem(withTypeIdentifier: typeID, options: nil) { [weak self] value, _ in
+                        : (provider.registeredTypeIdentifiers.contains(UTType.audio.identifier) ? UTType.audio.identifier : UTType.item.identifier)
+                    provider.loadItem(forTypeIdentifier: typeID, options: nil) { [weak self] value, _ in
                         defer { self?.group.leave() }
                         guard let self, let fileURL = value as? URL else { return }
                         let ext = fileURL.pathExtension.isEmpty ? "mp4" : fileURL.pathExtension
